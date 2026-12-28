@@ -3,108 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Datenschutzinformationen – Charlie</title>
-  <meta name="description" content="Datenschutzinformationen der App Charlie von Viola Hartmann.">
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #f5f7f6;
-      --surface: #ffffff;
-      --text: #1d2824;
-      --muted: #596761;
-      --accent: #2f7562;
-      --border: #dbe4df;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    main {
-      width: min(860px, calc(100% - 32px));
-      margin: 48px auto;
-      padding: 40px clamp(24px, 5vw, 64px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 12px 35px rgba(29, 40, 36, 0.06);
-    }
-
-    h1, h2 { line-height: 1.25; }
-    h1 { margin-top: 0; color: var(--accent); font-size: clamp(2rem, 5vw, 3rem); }
-    h2 { margin-top: 2.2em; font-size: 1.35rem; }
-    p { margin: 0 0 1rem; }
-    a { color: var(--accent); }
-    .meta { color: var(--muted); }
-    .notice {
-      margin: 24px 0;
-      padding: 16px 18px;
-      border-left: 4px solid #d69a37;
-      background: #fff8e8;
-    }
-    footer { margin-top: 3rem; color: var(--muted); font-size: .92rem; }
-  </style>
+  <title>Viola Hartmann – Projekte</title>
+  <meta name="description" content="Projekte von Viola Hartmann.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Datenschutzinformationen</h1>
-    <p class="meta"><strong>Charlie</strong> · Stand: 8. September 2026</p>
+  <div class="seite">
+    <header>
+      <h1>Viola Hartmann</h1>
+    </header>
 
-    <h2>1. Verantwortliche Person</h2>
-    <p>Verantwortlich für die Verarbeitung personenbezogener Daten im Zusammenhang mit Charlie ist:</p>
-    <p><strong>Viola Hartmann</strong><br>
-      c/o COCENTER<br>
-      Koppoldstr. 1<br>
-      86551 Aichach<br>
-      E-Mail: <a href="mailto:violamariahartmann@outlook.de">violamariahartmann@outlook.de</a>
-    </p>
+    <main>
+      <h2>Projekte</h2>
+      <ul class="projekte">
 
-    <h2>2. Über Charlie</h2>
-    <p>Charlie ist eine lokal auf deinem Apple-Gerät ausgeführte App für Atemübungen, Grounding, Achtsamkeit, Konzentrationsübungen, Schlafhygiene, ein persönliches Tagebuch und Hinweise auf externe Hilfsangebote. Charlie ist keine medizinische, psychotherapeutische oder psychiatrische Behandlung und stellt keine Diagnose.</p>
-    <p>Charlie benötigt kein Benutzerkonto und betreibt nach dem derzeitigen technischen Stand keinen eigenen Server für deine Inhalte. Es werden keine Werbung, kein Tracking, keine Analyse- oder Profiling-Dienste eingesetzt.</p>
+        <!-- Ein Projekt. Für ein weiteres den Block von <li> bis </li> kopieren. -->
+        <li>
+          <a class="projekt" href="charlie/">
+            <img class="icon" src="charlie/icon.svg" alt="">
+            <div>
+              <h3>Charlie</h3>
+              <p>iOS-App mit Atemübungen, Achtsamkeit und Tagebuch</p>
+            </div>
+            <span class="pfeil" aria-hidden="true">→</span>
+          </a>
+        </li>
 
-    <h2>3. Welche Daten verarbeitet Charlie?</h2>
-    <p>Charlie erhebt selbst keine Kontaktdaten, IP-Adressen, Gerätekennungen, präzisen Standortdaten, Gesundheitsmesswerte oder Nutzungsstatistiken. Die Ortsangabe im Tagebuch ist ein freiwilliges Freitextfeld; Charlie ermittelt deinen Standort nicht automatisch.</p>
-    <p>Du kannst in Charlie unter anderem Übungsantworten, eigene Fragen und Beschreibungen, einen persönlichen Anker sowie Tagebucheinträge mit Titel, Text, Ort, Datum und ausgewählten Bildern speichern. Diese Angaben können Informationen über deine psychische oder körperliche Gesundheit, dein Befinden, dein Umfeld oder andere besonders schützenswerte persönliche Umstände enthalten. Bitte trage nur Inhalte ein, deren lokale Speicherung du möchtest.</p>
-
-    <h2>4. Zweck und Rechtsgrundlage</h2>
-    <p>Charlie verarbeitet die von dir freiwillig eingegebenen Inhalte ausschließlich, damit du sie in der App speichern, anzeigen und verwalten kannst. Eine Nutzung zu Werbung, Profilbildung, Marktanalyse oder zur automatisierten Entscheidungsfindung findet nicht statt.</p>
-    <p>Die Verarbeitung erfolgt, soweit personenbezogene Daten betroffen sind, zur Durchführung der von dir gewünschten App-Funktionen und auf Grundlage deiner freiwilligen Eingabe. Soweit Tagebuchinhalte besondere Kategorien personenbezogener Daten enthalten, erfolgt die Verarbeitung auf deinem Gerät durch deine bewusste Eingabe und Nutzung der entsprechenden Funktion. Charlie wertet diese Inhalte nicht medizinisch aus und übermittelt sie nicht an uns.</p>
-
-    <h2>5. Bilder und Photos Picker</h2>
-    <p>Wenn du Bilder über den systemeigenen Photos Picker auswählst, erhält Charlie nur die von dir ausgewählten Bilder. Charlie fordert keine allgemeine Fotomediathek-Berechtigung an und lädt die Bilder nicht auf eigene Server hoch. Eine Kopie des ausgewählten Bildes wird in deinem lokalen Tagebucheintrag gespeichert; das Original in deiner Fotomediathek wird dadurch nicht gelöscht.</p>
-
-    <h2>6. Speicherung und Sicherheit</h2>
-    <p>Deine Einträge und Einstellungen werden lokal auf deinem Gerät gespeichert. Die Tagebuchdatei wird lokal verschlüsselt; der dafür verwendete Schlüssel wird im gerätegebundenen Apple-Schlüsselbund gespeichert. Zusätzlich nutzt Charlie die Schutzmechanismen der iOS-App-Umgebung und den Dateischutz des Betriebssystems.</p>
-    <p>Keine technische Maßnahme kann absolute Sicherheit garantieren. Schütze deshalb auch dein Gerät mit einem sicheren Gerätecode und teile sensible Inhalte nicht über ungesicherte Wege.</p>
-
-    <h2>7. Löschung</h2>
-    <p>Unter <strong>Einstellungen → Datenschutz und Daten</strong> kannst du mit „Alle persönlichen Daten löschen“ alle von Charlie lokal gespeicherten persönlichen Daten, App-Einstellungen, Übungseinträge, eigenen Fragen und Beschreibungen, den persönlichen Anker, die Tagebuchdatei und den zugehörigen Verschlüsselungsschlüssel löschen. Die Löschung ist unwiderruflich. Bilder, die weiterhin in deiner Fotomediathek liegen, werden dadurch nicht gelöscht.</p>
-
-    <h2>8. Keine Übermittlung an eigene Empfänger</h2>
-    <p>Charlie übermittelt deine Tagebuch-, Übungs- oder Einstellungsdaten nicht an uns oder andere eigene Empfänger. Es gibt keine eigene Cloud-Synchronisation und keine eigene Online-Auswertung. Eine Übermittlung deiner Daten durch Charlie an Empfänger in Staaten außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums findet nach dem derzeitigen technischen Stand nicht statt.</p>
-
-    <h2>9. Externe Telefonfunktionen und Webseiten</h2>
-    <p>Wenn du im Notfallbereich eine Telefonnummer antippst, wird die Telefonfunktion deines Geräts geöffnet. Wenn du einen Link zu <a href="https://116117.de">116117.de</a> oder <a href="https://gesund.bund.de">gesund.bund.de</a> öffnest, verlässt du Charlie und nutzt den Browser beziehungsweise einen externen Dienst. Für die dortige Verarbeitung gelten die Datenschutzinformationen des jeweiligen Anbieters. Charlie erhält durch das Öffnen dieser Links keine Rückmeldung über deine Nutzung.</p>
-
-    <h2>10. Deine Rechte</h2>
-    <p>Da Charlie keine Benutzerkonten führt und deine Inhalte nicht an uns übermittelt, können wir außerhalb deines Geräts grundsätzlich keine personenbezogenen Daten zu dir abrufen oder zuordnen. Für die lokale Löschung steht dir die oben beschriebene Löschfunktion zur Verfügung.</p>
-    <p>Du hast außerdem die gesetzlichen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit, soweit die gesetzlichen Voraussetzungen erfüllt sind. Du hast das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, insbesondere bei der für deinen gewöhnlichen Aufenthaltsort, deinen Arbeitsplatz oder den Sitz der verantwortlichen Person zuständigen Behörde.</p>
-
-    <h2>11. Hosting dieser Webseite</h2>
-    <p>Diese Datenschutzerklärung kann über GitHub Pages bereitgestellt werden. Beim Aufruf dieser Webseite können durch GitHub als Hosting-Anbieter technisch erforderliche Zugriffsdaten, insbesondere IP-Adresse, Zeitpunkt und angeforderte Datei, verarbeitet werden. Für diese Verarbeitung gelten ergänzend die Datenschutzinformationen von <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub</a>.</p>
-
-    <h2>12. Änderungen</h2>
-    <p>Diese Datenschutzinformationen werden angepasst, wenn sich die Funktionen oder die Datenverarbeitung von Charlie ändern. Die jeweils aktuelle Fassung findest du in Charlie unter Einstellungen → Datenschutzinformationen und auf dieser Webseite.</p>
+      </ul>
+    </main>
 
     <footer>
-      <p>© Viola Hartmann · Charlie</p>
+      <span>© Viola Hartmann</span>
+      <a href="mailto:violamariahartmann@outlook.de">Kontakt</a>
+      <a href="charlie/datenschutz/">Datenschutz</a>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
