@@ -1,7 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0b6473"/>
-  <rect x="24" y="24" width="23" height="23" rx="7" fill="#fbf6ee"/>
-  <rect x="53" y="24" width="23" height="23" rx="7" fill="#ffc93c"/>
-  <rect x="24" y="53" width="23" height="23" rx="7" fill="#fbf6ee"/>
-  <rect x="53" y="53" width="23" height="23" rx="7" fill="#fbf6ee"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<rect width="1024" height="1024" fill="#F3D9A4"/>
+<g transform="translate(-24 0)">
+<path d="M310 616C396 530 434 390 424 262C416 168 322 172 310 290V680C310 796 392 862 506 862C632 862 716 782 716 676C716 570 634 506 526 506C436 506 360 546 310 616Z" fill="none" stroke="#3B3355" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M782 560C822 620 822 690 800 736C784 772 806 802 838 790" fill="none" stroke="#7C828A" stroke-width="34"/>
+<path d="M548 486C552 400 612 346 680 356C768 370 822 462 806 560C798 606 756 616 732 582C700 536 640 500 548 486Z" fill="#8E949C"/>
+<path d="M698 466C740 446 790 480 798 540" fill="none" stroke="#747A82" stroke-width="9"/>
+<path d="M680 357Q694 382 688 408M728 376Q738 400 728 424M768 412Q774 434 762 454" fill="none" stroke="#6C727A" stroke-width="12"/>
+<path d="M742 580Q722 600 704 588" fill="none" stroke="#A9AEB5" stroke-width="34"/>
+<path d="M640 478Q652 520 644 562" fill="none" stroke="#8E949C" stroke-width="42"/>
+<path d="M644 560V566" stroke="#C9CDD2" stroke-width="44"/>
+<path d="M590 484H530" stroke="#C9CDD2" stroke-width="38"/>
+<g transform="translate(572 404) rotate(-7)">
+<path d="M-90 4C-92 -22 -88 -60 -80 -92Q-76 -106 -64 -97L-28 -64Q0 -72 28 -64L64 -97Q76 -106 80 -92C88 -60 92 -22 90 4C88 48 46 70 0 70C-46 70 -88 48 -90 4Z" fill="#9BA1A9"/>
+<path d="M-70 -48L-67 -78L-44 -57ZM70 -48L67 -78L44 -57Z" fill="#E8B4A8" stroke="#E8B4A8" stroke-width="8"/>
+<path d="M0 -66V-42M-22 -63L-19 -45M22 -63L19 -45" stroke="#6C727A" stroke-width="9"/>
+<ellipse cy="38" rx="36" ry="25" fill="#D3D6DA"/>
+<path d="M-60 2Q-43 18 -26 2M26 2Q43 18 60 2" fill="none" stroke="#23282C" stroke-width="9"/>
+<path d="M-10 23H10L0 34Z" fill="#D98A7E" stroke="#D98A7E" stroke-width="6"/>
+<path d="M0 36Q-2 49 -15 46M0 36Q2 49 15 46" fill="none" stroke="#23282C" stroke-width="5"/>
+</g></g></g></svg>
