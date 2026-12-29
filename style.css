@@ -28,6 +28,19 @@ p { margin: 0 0 1rem; }
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 6px; }
 
+/* Kleines Schloss: führt zum privaten Bereich */
+.start { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.schloss {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; color: var(--text-leise);
+}
+.schloss:hover { background: var(--karte); color: var(--text); }
+.schloss svg, .schloss-gross {
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.schloss svg { width: 24px; height: 24px; }
+.schloss-gross { display: block; width: 64px; height: 64px; margin-bottom: 20px; color: var(--text-leise); }
+
 /* Projektliste auf der Startseite */
 .projekte { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .projekt {
