@@ -12,6 +12,28 @@
   const auf = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
   const entpacken = b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')));
 
+  // Vollbild: geht beim ersten Klick von selbst an, danach über den Knopf oben rechts
+  function vollbild() {
+    const w = document.documentElement, geht = (document.fullscreenEnabled || document.webkitFullscreenEnabled) && (w.requestFullscreen || w.webkitRequestFullscreen);
+    const app = navigator.standalone || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
+    if (!geht || app) return;
+    const ist = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const an = () => { try { geht.call(w, { navigationUI: 'hide' })?.catch?.(() => {}) } catch {} };
+    const aus = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    const k = document.createElement('button'), svg = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="${d}"/></svg>`;
+    const zeigen = () => {
+      const en = w.lang === 'en', t = ist() ? (en ? 'Exit full screen' : 'Vollbild beenden') : (en ? 'Full screen' : 'Vollbild');
+      k.title = t; k.setAttribute('aria-label', t);
+      k.innerHTML = svg(ist() ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+    };
+    k.type = 'button'; k.onclick = e => { e.stopPropagation(); removeEventListener('click', erst); k.blur(); ist() ? aus() : an() };
+    const erst = e => { if (e.target.closest?.('input,select,label')) return; removeEventListener('click', erst); if (!ist()) an() };
+    addEventListener('click', erst);
+    for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, zeigen);
+    new MutationObserver(zeigen).observe(w, { attributes: true, attributeFilter: ['lang'] });
+    zeigen(); document.getElementById('menu')?.append(k);
+  }
+
   function starten(kern, key) {
     const echt = window.fetch.bind(window), basis = new URL('./', location.href).href, bilder = {};
     const name = u => { const h = new URL(u, basis).href; return h.startsWith(basis) ? h.slice(basis.length) : '' };
@@ -38,6 +60,7 @@
       a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
     } }) };
     document.open(); document.write(kern.html); document.close();
+    vollbild();
   }
 
   form.addEventListener('submit', async e => {
