@@ -41,6 +41,18 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-ra
 .schloss svg { width: 24px; height: 24px; }
 .schloss-gross { display: block; width: 64px; height: 64px; margin-bottom: 20px; color: var(--text-leise); }
 
+.einlass { margin-top: 24px; }
+.einlass label { display: block; margin-bottom: 6px; }
+.einlass div { display: flex; flex-wrap: wrap; gap: 12px; }
+.einlass input {
+  flex: 1 1 220px; max-width: 340px; min-height: 48px; padding: 10px 16px; font: inherit; color: inherit;
+  background: var(--karte); border: 1px solid var(--text-leise); border-radius: 14px;
+}
+.einlass input:focus-visible, .einlass button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.einlass button { font: inherit; border: 0; cursor: pointer; }
+.einlass button:disabled { opacity: .6; cursor: wait; }
+.einlass .hinweis { min-height: 1.6em; margin-top: 12px; }
+
 /* Projektliste auf der Startseite */
 .projekte { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .projekt {

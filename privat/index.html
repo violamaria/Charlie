@@ -14,8 +14,16 @@
     <!-- Dieses Repository ist öffentlich: private Inhalte hier nur verschlüsselt ablegen. -->
     <main>
       <svg class="schloss-gross" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <h1>Noch nicht online</h1>
-      <p class="einleitung" style="margin-top: 16px">Dieser Bereich ist noch in Arbeit. Später kommt man hier nur mit Passwort hinein.</p>
+      <h1>Privater Bereich</h1>
+      <form id="form" class="einlass">
+        <label for="passwort">Passwort</label>
+        <div>
+          <input id="passwort" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" autofocus required>
+          <button id="auf" class="knopf">Öffnen</button>
+        </div>
+        <p id="info" class="hinweis" role="status"></p>
+      </form>
+      <noscript><p>Für diesen Bereich muss JavaScript eingeschaltet sein.</p></noscript>
     </main>
 
     <footer>
@@ -25,5 +33,6 @@
       <a href="../impressum/">Impressum</a>
     </footer>
   </div>
+  <script src="schloss.js"></script>
 </body>
 </html>
