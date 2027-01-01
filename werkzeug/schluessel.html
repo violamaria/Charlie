@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schlüssel für den privaten Bereich</title>
+<style>
+body{margin:0;background:#f2e9dc;color:#3a2f28;font:18px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 1rem}
+label{display:block;font-weight:600;margin-top:1.5rem}
+input,textarea{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;border:1px solid #8b7766;border-radius:10px;background:#fffaf2;color:inherit}
+textarea{font:13px/1.4 ui-monospace,monospace;height:9rem}
+button{font:inherit;font-weight:600;margin-top:.8rem;padding:.7rem 1.3rem;border:0;border-radius:10px;background:#3a2f28;color:#fffaf2;cursor:pointer}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<main>
+<h1>Schlüssel für den privaten Bereich</h1>
+<p>Gib dein bisheriges Passwort ein. Es bleibt auf diesem Gerät und wird nirgendwohin geschickt. Heraus kommt ein Text, den du Claude in den Chat kopierst. Dein Passwort steht nicht darin.</p>
+<form id="f">
+<label for="p">Passwort des privaten Bereichs</label>
+<input id="p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button id="b">Schlüssel erzeugen</button>
+</form>
+<p id="i" role="status"></p>
+<div id="e" hidden>
+<label for="t">Diesen Text in den Chat kopieren</label>
+<textarea id="t" readonly></textarea>
+<button id="k" type="button">Kopieren</button>
+</div>
+</main>
+<script>
+// Prüft das Passwort gegen das bisherige Schloss und erzeugt ein Schlüsselpaar.
+// Ausgabe: öffentlicher Schlüssel + privater Schlüssel, verschlüsselt mit dem Passwort.
+const ALT={"salz": "sC0XItgZ2oi5D4VJdmTLxg==", "runden": 1000000, "probe": "dfc04599c62909eec727167367425b08a1ef378a9956f2373feb415ff6d0fca3"};
+const $=i=>document.getElementById(i),aus=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s)};
+$('f').onsubmit=async ev=>{
+  ev.preventDefault();$('b').disabled=true;$('i').textContent='Einen Moment …';$('e').hidden=true;
+  try{
+    const c=crypto.subtle,roh=await c.importKey('raw',new TextEncoder().encode($('p').value.normalize('NFC')),'PBKDF2',false,['deriveBits']);
+    const bits=await c.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:aus(ALT.salz),iterations:ALT.runden},roh,512);
+    const mac=await c.importKey('raw',bits.slice(32),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+    const probe=[...new Uint8Array(await c.sign('HMAC',mac,new TextEncoder().encode('probe')))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(probe!==ALT.probe){$('i').textContent='Das ist nicht das bisherige Passwort. Bitte versuche es noch einmal.';$('p').select();return}
+    const aes=await c.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt']);
+    const paar=await c.generateKey({name:'RSA-OAEP',modulusLength:3072,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12)),zu=new Uint8Array(await c.encrypt({name:'AES-GCM',iv},aes,await c.exportKey('pkcs8',paar.privateKey)));
+    const g=new Uint8Array(12+zu.length);g.set(iv);g.set(zu,12);
+    $('t').value=JSON.stringify({salz:ALT.salz,runden:ALT.runden,geheim:b64(g),oeffentlich:b64(await c.exportKey('spki',paar.publicKey))});
+    $('p').value='';$('e').hidden=false;$('i').textContent='Fertig. Das Passwort stimmt.';
+  }catch{$('i').textContent='Das hat hier nicht geklappt. Lade die Datei herunter und öffne sie in Chrome oder Safari.'}
+  finally{$('b').disabled=false}
+};
+$('k').onclick=async()=>{$('t').select();try{await navigator.clipboard.writeText($('t').value)}catch{document.execCommand('copy')}$('k').textContent='Kopiert'};
+</script>
+</body>
+</html>

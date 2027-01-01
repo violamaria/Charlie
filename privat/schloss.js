@@ -9,6 +9,7 @@
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: aus64(s.salz), iterations: s.runden }, roh, 512);
     return crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
   }
+  const inhalt = k => crypto.subtle.importKey('raw', aus64(k), 'AES-GCM', false, ['decrypt']);
   const auf = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
   const entpacken = b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')));
 
@@ -34,7 +35,7 @@
     zeigen(); document.getElementById('menu')?.append(k);
   }
 
-  function starten(kern, key) {
+  function starten(kern) {
     const echt = window.fetch.bind(window), basis = new URL('./', location.href).href, bilder = {};
     const name = u => { const h = new URL(u, basis).href; return h.startsWith(basis) ? h.slice(basis.length) : '' };
     for (const n in kern.bilder) bilder[n] = URL.createObjectURL(new Blob([aus64(kern.bilder[n])], { type: 'image/webp' }));
@@ -44,8 +45,8 @@
       const n = name(u instanceof Request ? u.url : u);
       if (n in kern.texte) return new Response(kern.texte[n]);
       if (!(n in kern.dateien)) return echt(u, o);
-      const r = await echt(new URL('d/' + kern.dateien[n], basis));
-      return r.ok ? entpacken(await auf(key, await r.arrayBuffer())) : r;
+      const [id, k] = kern.dateien[n], r = await echt(new URL('d/' + id, basis));
+      return r.ok ? entpacken(await auf(await inhalt(k), await r.arrayBuffer())) : r;
     };
     const X = window.XMLHttpRequest;
     window.XMLHttpRequest = class extends X {
@@ -70,10 +71,13 @@
     try {
       if (!window.DecompressionStream || !crypto.subtle) throw Error('alt');
       const s = await (await fetch('schloss.json', { cache: 'no-cache' })).json(), key = await schluessel(feld.value, s);
-      let start;
-      try { start = new TextDecoder().decode(await auf(key, aus64(s.start).buffer)) } catch { info.textContent = 'Das Passwort stimmt nicht.'; feld.select(); return }
+      let geheim;
+      try { geheim = await auf(key, aus64(s.geheim).buffer) } catch { info.textContent = 'Das Passwort stimmt nicht.'; feld.select(); return }
       info.textContent = 'Wird geladen …';
-      starten(await entpacken(await auf(key, await (await hole('d/' + start)).arrayBuffer())).json(), key);
+      // Das Passwort öffnet den privaten Schlüssel, dieser den Schlüssel zum Kern des Spiels
+      const rsa = await crypto.subtle.importKey('pkcs8', geheim, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
+      const [id, k] = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt('RSA-OAEP', rsa, aus64(s.start))));
+      starten(await entpacken(await auf(await inhalt(k), await (await hole('d/' + id)).arrayBuffer())).json());
     } catch (f) {
       info.textContent = f.message === 'alt' ? 'Dein Browser ist dafür leider zu alt. Bitte aktualisiere ihn.' : 'Das Laden hat nicht geklappt. Bitte versuche es noch einmal.';
     } finally { knopf.disabled = false }
